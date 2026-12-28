@@ -1,0 +1,6 @@
+# Firebase key and client files. The key can send notifications as your project.
+*.json
+rubise-firebase-files/
+
+# Settings and data of your own ntfy server
+.env

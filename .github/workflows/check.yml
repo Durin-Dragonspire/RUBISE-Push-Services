@@ -1,0 +1,26 @@
+name: Check
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scripts
+        run: shellcheck firebase/setup.sh unifiedpush/check.sh
+      - name: File checker
+        run: python3 -m py_compile firebase/check.py
+      - name: Compose files
+        working-directory: unifiedpush
+        env:
+          NTFY_DOMAIN: ntfy.example.com
+          TUNNEL_TOKEN: example
+        run: |
+          docker compose -f compose.yaml config -q
+          docker compose -f compose.yaml -f compose.caddy.yaml config -q
+          docker compose -f compose.yaml -f compose.cloudflare.yaml config -q
+      - name: No Firebase files in the repository
+        run: test -z "$(git ls-files '*.json')"

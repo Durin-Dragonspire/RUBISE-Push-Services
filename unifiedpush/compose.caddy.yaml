@@ -1,0 +1,22 @@
+# Publishes ntfy with a certificate that Caddy gets and renews by itself. Ports
+# 80 and 443 of this computer must be reachable from the internet.
+services:
+  caddy:
+    image: caddy:2.11.9
+    restart: unless-stopped
+    environment:
+      NTFY_DOMAIN: "${NTFY_DOMAIN:?Set NTFY_DOMAIN in .env}"
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - ntfy
+
+volumes:
+  caddy-data:
+  caddy-config:

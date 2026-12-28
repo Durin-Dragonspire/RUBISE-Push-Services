@@ -1,0 +1,24 @@
+# ntfy settings for RUBISE alerts. The address comes from NTFY_DOMAIN in .env.
+# Every option: https://docs.ntfy.sh/config/
+
+# Caddy, Cloudflare or your own proxy is in front. Without this, all visitors
+# would share one rate limit.
+behind-proxy: true
+
+# Keep messages for 12 hours, so a phone that was offline still gets them.
+cache-file: "/var/lib/ntfy/cache.db"
+cache-duration: "12h"
+
+# Nobody can read or write without permission.
+auth-file: "/var/lib/ntfy/user.db"
+auth-default-access: "deny-all"
+
+# The one exception, which UnifiedPush needs: anyone may send to an address that
+# starts with "up", but not read from it. Each phone's address is long and
+# random, and only that phone and Home Assistant know it.
+auth-access:
+  - "*:up*:write-only"
+
+# No website and no self-registration.
+web-root: "disable"
+enable-signup: false
