@@ -13,6 +13,11 @@ There are two ways to use it:
 
 You can start with ntfy.sh and move to your own server later.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/overview-dark.png">
+  <img src="images/overview-light.png" alt="With your own server, Home Assistant sends the encrypted alert over https to Caddy or a Cloudflare Tunnel, which passes it to the ntfy server. The ntfy app on the phone receives it and hands it to RUBISE.">
+</picture>
+
 ## Before you start
 
 You need administrator access to RUBISE in Home Assistant, and the RUBISE app on
@@ -131,6 +136,8 @@ server away from home.
 
 The order matters. ntfy must be ready before you choose it in RUBISE.
 
+<img src="images/set-up-ntfy.png" alt="Four steps in ntfy: FIX NOW, Allow, set the default server, add the user.">
+
 1. Open ntfy. If it says **Battery optimization should be off**, choose
    **FIX NOW**, then **Allow**. Without this, Android can stop ntfy from
    connecting and no alert gets through.
@@ -142,6 +149,8 @@ The order matters. ntfy must be ready before you choose it in RUBISE.
    service** and choose **UnifiedPush**. If you have several such apps, pick ntfy.
 4. Wait until it says **In use.** Home Assistant has then sent this phone a real
    message through ntfy and the phone has answered.
+
+<img src="images/choose-on-phone.png" alt="Five steps in the RUBISE app: Settings, Advanced; Delivery readiness; Push service; UnifiedPush; wait for In use.">
 
 ntfy now lists a topic marked **eu.rubise.homealarm (UnifiedPush)**. Leave it
 there: removing it stops the alerts. It never shows the alerts itself; RUBISE
@@ -161,8 +170,7 @@ an alert that does:
 3. Arm the alarm in Home Assistant and set it off. This also sounds your sirens
    and alerts everyone else, so tell them first.
 4. The alert should arrive within about 15 seconds.
-5. Turn Wi-Fi on again. **Settings > Phone readiness** now shows the time under
-   **Last alert through backup delivery**.
+5. Turn Wi-Fi on again.
 
 If your ntfy server is at home, a power or internet outage there stops alerts
 to phones that are away. The same outage stops Home Assistant, whichever push

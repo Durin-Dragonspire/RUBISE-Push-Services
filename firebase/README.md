@@ -7,6 +7,11 @@ There is no server to run and nothing to deploy: Home Assistant talks to
 Firebase directly. You only create the project and give Home Assistant two
 small files from it. It takes about 15 minutes.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/overview-dark.png">
+  <img src="images/overview-light.png" alt="Your Firebase project gives two files to Home Assistant, and each phone then chooses the project.">
+</picture>
+
 ## Before you start
 
 You need a Google account, administrator access to RUBISE in Home Assistant, and
@@ -40,8 +45,8 @@ Choose one way. Both give you the same two files:
 2. Copy this repository and start the script:
 
    ```bash
-   git clone https://github.com/Durin-Dragonspire/rubise-push-services
-   cd rubise-push-services/firebase
+   git clone https://github.com/Durin-Dragonspire/RUBISE-Push-Services
+   cd RUBISE-Push-Services/firebase
    bash setup.sh
    ```
 
@@ -94,18 +99,38 @@ The script in Cloud Shell already did this for you.
 
 1. In Home Assistant, open **RUBISE > System > Security & Recovery > Push
    services**.
+
+   <picture>
+     <source media="(prefers-color-scheme: dark)" srcset="images/panel-place-dark.png">
+     <img src="images/panel-place-light.png" alt="The RUBISE panel with the System tab open and Security and Recovery selected.">
+   </picture>
+
 2. Under **This home's Firebase project**, choose the service-account key and
    `google-services.json`.
 3. Choose **Use this project**.
+
+   <picture>
+     <source media="(prefers-color-scheme: dark)" srcset="images/panel-files-dark.png">
+     <img src="images/panel-files-light.png" alt="The Push services card with both files chosen and the Use this project button.">
+   </picture>
 
 Home Assistant asks Google whether the key works before saving it. If it says
 **Google refused this key** and you created the key just now, wait about five
 minutes and try again: new permissions take a while to start working.
 
+Afterwards the card shows your project, and which service each phone uses:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/panel-ready-dark.png">
+  <img src="images/panel-ready-light.png" alt="The Push services card showing the project my-home-alerts, the account it sends as, and three phones.">
+</picture>
+
 ## 3. Choose it on each phone
 
 Every phone chooses its own service, so repeat this on each one. The phone must
 be connected to Home Assistant.
+
+<img src="images/choose-on-phone.png" alt="Five steps in the RUBISE app: Settings, Advanced; Delivery readiness; Push service; This home's Firebase project; Restart.">
 
 1. In the RUBISE app, open **Settings > Advanced > Delivery readiness > Push
    service**.
@@ -127,8 +152,7 @@ with an alert that does:
 3. Arm the alarm in Home Assistant and set it off. This also sounds your sirens
    and alerts everyone else, so tell them first.
 4. The alert should arrive within about 15 seconds.
-5. Turn Wi-Fi on again. **Settings > Phone readiness** now shows the time under
-   **Last alert through backup delivery**.
+5. Turn Wi-Fi on again.
 
 ## 5. Delete the key file
 
